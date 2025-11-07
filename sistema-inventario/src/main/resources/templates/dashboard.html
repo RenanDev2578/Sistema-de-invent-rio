@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema de Inventário</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-box-seam"></i> Sistema de Inventário
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" th:href="@{/dashboard}">
+                            <i class="bi bi-house-door"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/produtos}">
+                            <i class="bi bi-box"></i> Produtos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/categorias}">
+                            <i class="bi bi-tags"></i> Categorias
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/movimentacoes}">
+                            <i class="bi bi-arrow-left-right"></i> Movimentações
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" 
+                           data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle"></i> 
+                            <span sec:authentication="principal.nomeUsuario">Usuário</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" th:href="@{/usuarios/listar}">
+                                <i class="bi bi-people"></i> Gerenciar Usuários
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form th:action="@{/logout}" method="post" class="d-inline">
+                                    <button type="submit" class="dropdown-item text-danger">
+                                        <i class="bi bi-box-arrow-right"></i> Sair
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h2 class="mb-4">Bem-vindo ao Sistema de Inventário</h2>
+            </div>
+        </div>
+
+        <!-- Cards de Atalhos -->
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card dashboard-card text-center">
+                    <div class="card-body">
+                        <i class="bi bi-box-seam dashboard-icon text-primary"></i>
+                        <h5 class="card-title">Produtos</h5>
+                        <p class="card-text">Gerenciar produtos do inventário</p>
+                        <a th:href="@{/produtos}" class="btn btn-primary">Acessar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card dashboard-card text-center">
+                    <div class="card-body">
+                        <i class="bi bi-plus-circle dashboard-icon text-success"></i>
+                        <h5 class="card-title">Novo Produto</h5>
+                        <p class="card-text">Cadastrar novo produto</p>
+                        <a th:href="@{/produtos/novo}" class="btn btn-success">Cadastrar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card dashboard-card text-center">
+                    <div class="card-body">
+                        <i class="bi bi-tags dashboard-icon text-warning"></i>
+                        <h5 class="card-title">Categorias</h5>
+                        <p class="card-text">Gerenciar categorias</p>
+                        <a th:href="@{/categorias}" class="btn btn-warning">Acessar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card dashboard-card text-center">
+                    <div class="card-body">
+                        <i class="bi bi-arrow-left-right dashboard-icon text-info"></i>
+                        <h5 class="card-title">Movimentações</h5>
+                        <p class="card-text">Registrar entradas e saídas</p>
+                        <a th:href="@{/movimentacoes/nova}" class="btn btn-info">Registrar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Informações Adicionais -->
+        <div class="row mt-5">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-info-circle"></i> Funcionalidades do Sistema</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6><i class="bi bi-check-circle text-success"></i> Gestão de Produtos</h6>
+                                <p>Cadastre, edite e exclua produtos com informações detalhadas incluindo descrição, máquina, subconjunto e código do fabricante.</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><i class="bi bi-check-circle text-success"></i> Controle de Categorias</h6>
+                                <p>Organize seus produtos em categorias personalizadas para facilitar a busca e organização do inventário.</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><i class="bi bi-check-circle text-success"></i> Registro de Movimentações</h6>
+                                <p>Registre entradas e saídas de estoque com histórico completo de todas as movimentações realizadas.</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><i class="bi bi-check-circle text-success"></i> Autenticação Segura</h6>
+                                <p>Sistema protegido com autenticação de usuários e senhas criptografadas para máxima segurança.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+/* ===== Tema Inventário Orgânico Moderno ===== */
+
+/* Gerais */
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background-color: #FAFAFA; /* Fundo off-white */
+    color: #2F2F2F; /* Texto grafite */
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #6B9080; /* Verde sálvia */
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    color: #FAFAFA !important;
+    font-weight: 600;
+    font-size: 1.6rem;
+}
+
+.nav-link {
+    color: #EDEDED !important;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #F6BD60 !important; /* Amarelo suave */
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+}
+
+.card-header {
+    background-color: #CCE3DE; /* Bege areia */
+    color: #2F2F2F;
+    font-weight: 600;
+    border-bottom: 3px solid #6B9080;
+}
+
+/* Botões */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 0.55rem 1.3rem;
+    transition: 0.25s;
+}
+
+/* Primário */
+.btn-primary {
+    background-color: #6B9080;
+    border-color: #6B9080;
+    color: #FAFAFA;
+}
+
+.btn-primary:hover {
+    background-color: #587667;
+    border-color: #587667;
+}
+
+/* Sucesso */
+.btn-success {
+    background-color: #A4C3B2;
+    border-color: #A4C3B2;
+    color: #2F2F2F;
+}
+
+.btn-success:hover {
+    background-color: #8FB29F;
+}
+
+/* Alerta */
+.btn-warning {
+    background-color: #F6BD60;
+    border-color: #F6BD60;
+    color: #2F2F2F;
+}
+
+.btn-warning:hover {
+    background-color: #E8A844;
+    color: #FAFAFA;
+}
+
+/* Erro */
+.btn-danger {
+    background-color: #E76F51;
+    border-color: #E76F51;
+    color: #FFFFFF;
+}
+
+.btn-danger:hover {
+    background-color: #C95C45;
+}
+
+/* Tabelas */
+.table {
+    background-color: white;
+}
+
+.table thead th {
+    border-bottom: 2px solid #6B9080;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #6B9080;
+}
+
+.table tbody tr:hover {
+    background-color: #F0F4F1;
+}
+
+/* Formulários */
+.form-control {
+    border-radius: 6px;
+    border: 1px solid #CCE3DE;
+    color: #2F2F2F;
+    background-color: #FFFFFF;
+}
+
+.form-control:focus {
+    border-color: #6B9080;
+    box-shadow: 0 0 0 0.2rem rgba(107, 144, 128, 0.25);
+}
+
+.form-label {
+    font-weight: 500;
+}
+
+/* Login e Cadastro */
+.login-container {
+    height: 100vh;
+    background: linear-gradient(135deg, #CCE3DE, #6B9080);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    width: 400px;
+    border-radius: 15px;
+    overflow: hidden;
+    background-color: #FFFFFF;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.login-header {
+    background-color: #6B9080;
+    color: #FAFAFA;
+    text-align: center;
+    padding: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.login-body {
+    padding: 2rem;
+}
+
+/* Dashboard */
+.dashboard-card {
+    transition: 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(107, 144, 128, 0.25);
+}
+
+.dashboard-icon {
+    font-size: 3rem;
+    color: #6B9080;
+    margin-bottom: 1rem;
+}
+
+/* Alertas */
+.alert {
+    border: none;
+    border-radius: 10px;
+    font-weight: 500;
+    color: #2F2F2F;
+}
+
+.alert-success {
+    background-color: #A4C3B2;
+}
+
+.alert-warning {
+    background-color: #F6BD60;
+}
+
+.alert-danger {
+    background-color: #E76F51;
+    color: #FFFFFF;
+}
+
+/* Badges */
+.badge {
+    padding: 0.5em 0.8em;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.badge-primary { background-color: #6B9080; color: #FAFAFA; }
+.badge-success { background-color: #A4C3B2; color: #2F2F2F; }
+.badge-warning { background-color: #F6BD60; color: #2F2F2F; }
+.badge-danger { background-color: #E76F51; color: #FFFFFF; }
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .login-card {
+        width: 90%;
+    }
+
+    .navbar-brand {
+        font-size: 1.3rem;
+    }
+
+    .btn {
+        font-size: 0.9rem;
+    }
+}
+body {
+    background-color: #FAFAFA;
+    color: #2F2F2F;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card {
+    background-color: #CCE3DE;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    background-color: #6B9080;
+    color: #FAFAFA;
+    border-bottom: none;
+}
+
+.btn-primary {
+    background-color: #6B9080;
+    border: none;
+}
+.btn-primary:hover {
+    background-color: #557f6e;
+}
+
+.btn-secondary {
+    background-color: #E76F51;
+    color: #fff;
+    border: none;
+}
+.btn-secondary:hover {
+    background-color: #d65d42;
+}
+
+.form-control, .form-select {
+    border: 1px solid #A4C3B2;
+    border-radius: 8px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #6B9080;
+    box-shadow: 0 0 0 0.2rem rgba(107,144,128,0.3);
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categoria - Sistema de Inventário</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" th:href="@{/dashboard}">
+                <i class="bi bi-box-seam"></i> Sistema de Inventário
+            </a>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="mb-0">
+                            <i class="bi bi-tags"></i> 
+                            <span th:text="${categoria.idCategoria != null ? 'Editar Categoria' : 'Nova Categoria'}"></span>
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/categorias/salvar}" th:object="${categoria}" method="post">
+                            <input type="hidden" th:field="*{idCategoria}">
+                            
+                            <div class="mb-3">
+                                <label for="nomeCategoria" class="form-label">Nome da Categoria *</label>
+                                <input type="text" class="form-control" id="nomeCategoria" 
+                                       th:field="*{nomeCategoria}" 
+                                       placeholder="Ex: Elétrica, Mecânica, etc." required>
+                                <div class="text-danger" th:if="${#fields.hasErrors('nomeCategoria')}" 
+                                     th:errors="*{nomeCategoria}"></div>
+                            </div>
+                            
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a th:href="@{/categorias}" class="btn btn-secondary">
+                                    <i class="bi bi-x-circle"></i> Cancelar
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle"></i> Salvar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

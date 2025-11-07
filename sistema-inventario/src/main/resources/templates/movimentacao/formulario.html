@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Movimentação - Sistema de Inventário</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" th:href="@{/dashboard}">
+                <i class="bi bi-box-seam"></i> Sistema de Inventário
+            </a>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="mb-0">
+                            <i class="bi bi-arrow-left-right"></i> Nova Movimentação
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/movimentacoes/salvar}" th:object="${movimentacao}" method="post">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="produto" class="form-label">Produto *</label>
+                                    <select class="form-select" id="produto" th:field="*{produto}" required>
+                                        <option value="">Selecione um produto</option>
+                                        <option th:each="prod : ${produtos}" 
+                                                th:value="${prod.idProduto}" 
+                                                th:text="${prod.idProduto + ' - ' + prod.descricao}"></option>
+                                    </select>
+                                    <div class="text-danger" th:if="${#fields.hasErrors('produto')}" 
+                                         th:errors="*{produto}"></div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="tipoMovimentacao" class="form-label">Tipo de Movimentação *</label>
+                                    <select class="form-select" id="tipoMovimentacao" th:field="*{tipoMovimentacao}" required>
+                                        <option value="">Selecione o tipo</option>
+                                        <option value="ENTRADA">
+                                            <i class="bi bi-arrow-down-circle"></i> Entrada
+                                        </option>
+                                        <option value="SAIDA">
+                                            <i class="bi bi-arrow-up-circle"></i> Saída
+                                        </option>
+                                    </select>
+                                    <div class="text-danger" th:if="${#fields.hasErrors('tipoMovimentacao')}" 
+                                         th:errors="*{tipoMovimentacao}"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="quantidade" class="form-label">Quantidade *</label>
+                                <input type="number" class="form-control" id="quantidade" 
+                                       th:field="*{quantidade}" 
+                                       placeholder="Digite a quantidade" min="1" required>
+                                <div class="text-danger" th:if="${#fields.hasErrors('quantidade')}" 
+                                     th:errors="*{quantidade}"></div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="observacao" class="form-label">Observação</label>
+                                <textarea class="form-control" id="observacao" 
+                                          th:field="*{observacao}" 
+                                          rows="3" 
+                                          placeholder="Observações sobre a movimentação (opcional)"></textarea>
+                            </div>
+                            
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a th:href="@{/movimentacoes}" class="btn btn-secondary">
+                                    <i class="bi bi-x-circle"></i> Cancelar
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle"></i> Registrar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
